@@ -7,7 +7,9 @@
     <link rel="icon" type="image/png" href="img/favicon.png">
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
@@ -22,13 +24,14 @@
             background: linear-gradient(180deg, #0e2433, #091825);
             padding: 28px;
             border-radius: 18px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-            border: 1px solid rgba(229, 212, 161, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+            border: 1px solid rgba(229, 212, 161, .15);
         }
 
-        h1, h2 {
+        h1,
+        h2 {
             text-align: center;
-            letter-spacing: 0.08em;
+            letter-spacing: .08em;
         }
 
         h2 {
@@ -37,7 +40,8 @@
             font-size: 1.4rem;
         }
 
-        .controls {
+        .controls,
+        .backup-controls {
             display: flex;
             gap: 12px;
             margin-bottom: 18px;
@@ -47,12 +51,13 @@
             flex: 1;
             padding: 14px 16px;
             border-radius: 12px;
-            border: 1px solid rgba(64, 224, 208, 0.3);
+            border: 1px solid rgba(64, 224, 208, .3);
             background: #08131d;
             color: #e5d4a1;
         }
 
-        .controls button {
+        .controls button,
+        .backup-controls button {
             padding: 14px 22px;
             border-radius: 12px;
             border: none;
@@ -62,24 +67,14 @@
             cursor: pointer;
         }
 
-        .backup-controls {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
         .backup-controls button {
             flex: 1;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid rgba(229, 212, 161, 0.3);
             background: transparent;
+            border: 1px solid rgba(229, 212, 161, .3);
             color: #e5d4a1;
-            cursor: pointer;
-            font-weight: 600;
         }
 
-        /* ===== HABITOS ===== */
+        /* ===== TABLA ===== */
 
         .table-container {
             overflow-x: auto;
@@ -97,9 +92,9 @@
             top: 0;
             background: linear-gradient(180deg, #0c2233, #081a27);
             color: #40e0d0;
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            border-bottom: 1px solid rgba(229, 212, 161, 0.25);
+            font-size: .8rem;
+            letter-spacing: .08em;
+            border-bottom: 1px solid rgba(229, 212, 161, .25);
             z-index: 4;
         }
 
@@ -109,13 +104,15 @@
             background: linear-gradient(180deg, #0b1e2c, #071521);
         }
 
-        th, td {
+        th,
+        td {
             padding: 12px;
             text-align: center;
-            border-bottom: 1px solid rgba(229, 212, 161, 0.12);
+            border-bottom: 1px solid rgba(229, 212, 161, .12);
         }
 
-        th:first-child, td:first-child {
+        th:first-child,
+        td:first-child {
             text-align: left;
             background: linear-gradient(180deg, #0b1e2c, #071521);
             position: sticky;
@@ -124,11 +121,24 @@
             min-width: 260px;
         }
 
-        /* 🔥 BOTÓN BORRAR (oculto) */
         .habit-name {
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .habit-name span {
+            cursor: pointer;
+        }
+
+        .habit-edit {
+            width: 100%;
+            background: #08131d;
+            border: 1px solid rgba(64, 224, 208, .4);
+            color: #e5d4a1;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-family: inherit;
         }
 
         .delete-habit {
@@ -138,11 +148,11 @@
             color: #d44f4f;
             cursor: pointer;
             font-weight: 700;
-            transition: opacity 0.2s ease;
+            transition: opacity .2s ease;
         }
 
         tr:hover .delete-habit {
-            opacity: 0.8;
+            opacity: .8;
         }
 
         td.cell {
@@ -151,7 +161,7 @@
         }
 
         td.cell:hover {
-            background: rgba(64, 224, 208, 0.15);
+            background: rgba(64, 224, 208, .15);
         }
 
         td.checked {
@@ -162,10 +172,6 @@
 
         /* ===== OBJETIVOS ===== */
 
-        .goals {
-            margin-top: 30px;
-        }
-
         .goal-item {
             display: flex;
             justify-content: space-between;
@@ -173,11 +179,11 @@
             margin-bottom: 10px;
             border-radius: 12px;
             background: linear-gradient(180deg, #0b1e2c, #071521);
-            border: 1px solid rgba(229, 212, 161, 0.15);
+            border: 1px solid rgba(229, 212, 161, .15);
         }
 
         .goal-item.completed {
-            opacity: 0.6;
+            opacity: .6;
             text-decoration: line-through;
         }
 
@@ -190,7 +196,7 @@
             margin-left: 8px;
         }
 
-        .goal-actions button.delete {
+        .goal-actions .delete {
             color: #d44f4f;
         }
 
@@ -210,176 +216,204 @@
 </head>
 
 <body>
-<div class="container">
+    <div class="container">
 
-    <h1>HABIT TRACKER</h1>
+        <h1>HABIT TRACKER</h1>
 
-    <div class="controls">
-        <input type="text" id="habitInput" placeholder="Nuevo hábito">
-        <button id="addHabit">Agregar</button>
+        <div class="controls">
+            <input id="habitInput" placeholder="Nuevo hábito">
+            <button id="addHabit">Agregar</button>
+        </div>
+
+        <div class="backup-controls">
+            <button id="exportBtn">📤 Exportar TXT</button>
+            <button id="importBtn">📥 Importar TXT</button>
+            <input type="file" id="fileInput" accept=".txt" hidden>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr id="dayRow">
+                        <th>DÍA</th>
+                    </tr>
+                    <tr id="percentRow" class="percent-row">
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <h2>OBJETIVOS</h2>
+
+        <div class="controls">
+            <input id="goalInput" placeholder="Nuevo objetivo">
+            <button id="addGoal">Agregar</button>
+        </div>
+
+        <div id="goalList"></div>
     </div>
 
-    <div class="backup-controls">
-        <button id="exportBtn">📤 Exportar TXT</button>
-        <button id="importBtn">📥 Importar TXT</button>
-        <input type="file" id="fileInput" accept=".txt" hidden>
-    </div>
+    <script>
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = today.getMonth();
+        const DAYS = new Date(year, month + 1, 0).getDate();
 
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr id="dayRow"><th>DÍA</th></tr>
-                <tr id="percentRow" class="percent-row"><th>%</th></tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </div>
+        const HABIT_KEY = `habits-${year}-${month}`;
+        const GOAL_KEY = `goals-${year}-${month}`;
 
-    <h2>OBJETIVOS</h2>
+        const dayRow = document.getElementById("dayRow");
+        const percentRow = document.getElementById("percentRow");
+        const tbody = document.querySelector("tbody");
 
-    <div class="controls">
-        <input type="text" id="goalInput" placeholder="Nuevo objetivo">
-        <button id="addGoal">Agregar</button>
-    </div>
+        let habits = JSON.parse(localStorage.getItem(HABIT_KEY)) || [];
+        let goals = JSON.parse(localStorage.getItem(GOAL_KEY)) || [];
 
-    <div class="goals" id="goalList"></div>
-</div>
-
-<script>
-    const today = new Date();
-    const year = today.getFullYear();
-    const month = today.getMonth();
-    const DAYS = new Date(year, month + 1, 0).getDate();
-
-    const HABIT_KEY = `habits-${year}-${month}`;
-    const GOAL_KEY = `goals-${year}-${month}`;
-
-    const dayRow = document.getElementById("dayRow");
-    const percentRow = document.getElementById("percentRow");
-    const tbody = document.querySelector("tbody");
-
-    let habits = JSON.parse(localStorage.getItem(HABIT_KEY)) || [];
-    let goals = JSON.parse(localStorage.getItem(GOAL_KEY)) || [];
-
-    function saveAll() {
-        localStorage.setItem(HABIT_KEY, JSON.stringify(habits));
-        localStorage.setItem(GOAL_KEY, JSON.stringify(goals));
-    }
-
-    function createHeader() {
-        for (let i = 1; i <= DAYS; i++) {
-            dayRow.appendChild(Object.assign(document.createElement("th"), { textContent: i }));
-            percentRow.appendChild(Object.assign(document.createElement("th"), { textContent: "0%" }));
+        function saveAll() {
+            localStorage.setItem(HABIT_KEY, JSON.stringify(habits));
+            localStorage.setItem(GOAL_KEY, JSON.stringify(goals));
         }
-    }
 
-    function renderHabits() {
-        tbody.innerHTML = "";
-
-        percentRow.querySelectorAll("th").forEach((th, i) => {
-            if (i > 0) {
-                const done = habits.filter(h => h.days[i - 1]).length;
-                th.textContent = habits.length ? Math.round(done / habits.length * 100) + "%" : "0%";
+        function createHeader() {
+            for (let i = 1; i <= DAYS; i++) {
+                dayRow.appendChild(Object.assign(document.createElement("th"), { textContent: i }));
+                percentRow.appendChild(Object.assign(document.createElement("th"), { textContent: "0%" }));
             }
-        });
+        }
 
-        habits.forEach((h, index) => {
-            const tr = document.createElement("tr");
+        function renderHabits() {
+            tbody.innerHTML = "";
 
-            const nameTd = document.createElement("td");
-            nameTd.innerHTML = `
-                <div class="habit-name">
-                    <span>${h.name}</span>
-                    <button class="delete-habit" title="Eliminar hábito">✖</button>
-                </div>`;
-            nameTd.querySelector("button").onclick = () => {
-                if (confirm(`¿Eliminar el hábito "${h.name}"?`)) {
-                    habits.splice(index, 1);
-                    saveAll();
-                    renderHabits();
+            percentRow.querySelectorAll("th").forEach((th, i) => {
+                if (i > 0) {
+                    const done = habits.filter(h => h.days[i - 1]).length;
+                    th.textContent = habits.length ? Math.round(done / habits.length * 100) + "%" : "0%";
                 }
-            };
-
-            tr.appendChild(nameTd);
-
-            h.days.forEach((d, i) => {
-                const td = document.createElement("td");
-                td.className = "cell" + (d ? " checked" : "");
-                td.onclick = () => {
-                    h.days[i] = !h.days[i];
-                    saveAll();
-                    renderHabits();
-                };
-                tr.appendChild(td);
             });
 
-            tbody.appendChild(tr);
-        });
-    }
+            habits.forEach((h, index) => {
+                const tr = document.createElement("tr");
 
-    function renderGoals() {
-        const list = document.getElementById("goalList");
-        list.innerHTML = "";
-        goals.forEach((g, i) => {
-            const div = document.createElement("div");
-            div.className = "goal-item" + (g.done ? " completed" : "");
-            div.innerHTML = `
+                const nameTd = document.createElement("td");
+                nameTd.innerHTML = `
+                <div class="habit-name">
+                    <span>${h.name}</span>
+                    <button class="delete-habit">✖</button>
+                </div>`;
+
+                const span = nameTd.querySelector("span");
+                span.ondblclick = () => {
+                    const input = document.createElement("input");
+                    input.className = "habit-edit";
+                    input.value = h.name;
+                    span.replaceWith(input);
+                    input.focus();
+
+                    const save = () => {
+                        if (input.value.trim()) h.name = input.value.trim();
+                        saveAll();
+                        renderHabits();
+                    };
+
+                    input.onblur = save;
+                    input.onkeydown = e => {
+                        if (e.key === "Enter") save();
+                        if (e.key === "Escape") renderHabits();
+                    };
+                };
+
+                nameTd.querySelector("button").onclick = () => {
+                    if (confirm(`¿Eliminar "${h.name}"?`)) {
+                        habits.splice(index, 1);
+                        saveAll();
+                        renderHabits();
+                    }
+                };
+
+                tr.appendChild(nameTd);
+
+                h.days.forEach((d, i) => {
+                    const td = document.createElement("td");
+                    td.className = "cell" + (d ? " checked" : "");
+                    td.onclick = () => {
+                        h.days[i] = !h.days[i];
+                        saveAll();
+                        renderHabits();
+                    };
+                    tr.appendChild(td);
+                });
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderGoals() {
+            const list = document.getElementById("goalList");
+            list.innerHTML = "";
+            goals.forEach((g, i) => {
+                const div = document.createElement("div");
+                div.className = "goal-item" + (g.done ? " completed" : "");
+                div.innerHTML = `
                 <span>${g.text}</span>
                 <div class="goal-actions">
                     <button onclick="toggleGoal(${i})">✔</button>
                     <button class="delete" onclick="deleteGoal(${i})">✖</button>
                 </div>`;
-            list.appendChild(div);
-        });
-    }
+                list.appendChild(div);
+            });
+        }
 
-    function toggleGoal(i) { goals[i].done = !goals[i].done; saveAll(); renderGoals(); }
-    function deleteGoal(i) { goals.splice(i, 1); saveAll(); renderGoals(); }
+        function toggleGoal(i) { goals[i].done = !goals[i].done; saveAll(); renderGoals(); }
+        function deleteGoal(i) { goals.splice(i, 1); saveAll(); renderGoals(); }
 
-    document.getElementById("addHabit").onclick = () => {
-        if (!habitInput.value.trim()) return;
-        habits.push({ name: habitInput.value, days: Array(DAYS).fill(false) });
-        habitInput.value = "";
-        saveAll();
-        renderHabits();
-    };
-
-    document.getElementById("addGoal").onclick = () => {
-        if (!goalInput.value.trim()) return;
-        goals.push({ text: goalInput.value, done: false });
-        goalInput.value = "";
-        saveAll();
-        renderGoals();
-    };
-
-    document.getElementById("exportBtn").onclick = () => {
-        const data = { year, month, habits, goals };
-        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "text/plain" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `habit-tracker-${year}-${month + 1}.txt`;
-        a.click();
-    };
-
-    document.getElementById("importBtn").onclick = () =>
-        document.getElementById("fileInput").click();
-
-    document.getElementById("fileInput").onchange = e => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const data = JSON.parse(reader.result);
-            habits = data.habits || [];
-            goals = data.goals || [];
+        document.getElementById("addHabit").onclick = () => {
+            const input = document.getElementById("habitInput");
+            if (!input.value.trim()) return;
+            habits.push({ name: input.value.trim(), days: Array(DAYS).fill(false) });
+            input.value = "";
             saveAll();
             renderHabits();
+        };
+
+        document.getElementById("addGoal").onclick = () => {
+            const input = document.getElementById("goalInput");
+            if (!input.value.trim()) return;
+            goals.push({ text: input.value.trim(), done: false });
+            input.value = "";
+            saveAll();
             renderGoals();
         };
-        reader.readAsText(e.target.files[0]);
-    };
 
-    createHeader();
-    renderHabits();
-    renderGoals();
-</script>
+        document.getElementById("exportBtn").onclick = () => {
+            const blob = new Blob([JSON.stringify({ habits, goals }, null, 2)], { type: "text/plain" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `habit-tracker-${year}-${month + 1}.txt`;
+            a.click();
+        };
+
+        document.getElementById("importBtn").onclick = () =>
+            document.getElementById("fileInput").click();
+
+        document.getElementById("fileInput").onchange = e => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const data = JSON.parse(reader.result);
+                habits = data.habits || [];
+                goals = data.goals || [];
+                saveAll();
+                renderHabits();
+                renderGoals();
+            };
+            reader.readAsText(e.target.files[0]);
+        };
+
+        createHeader();
+        renderHabits();
+        renderGoals();
+    </script>
 </body>
+
 </html>
